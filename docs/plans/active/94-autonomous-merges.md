@@ -43,9 +43,10 @@ Every merge deploys the application and migrations. Authorization does not waive
 
 ## Ordered Steps
 - [x] 1. Record the decision and update agent release instructions and handoff skills.
-- [ ] 2. Verify wording, protections and quality; record the standing approval and evidence.
+- [x] 2. Verify wording, protections and quality; record the standing approval and evidence.
 - [ ] 3. Complete required verification and close out the task.
 
 ## Progress log
 - 2026-12-16: Owner claimed #94 and merged PR #93. Branch rebased on current main. Baseline `npm run quality` passed (481 tests; 11 existing lint warnings). Docker/Podman remains unavailable for local database checks.
 - 2026-12-16: Added ADR-005 and updated release instructions and skills to allow authorized agent PR merges only after all required checks, reviews and applicable verification pass. **VERIFIED:** `npm run quality` (481 tests; 11 existing lint warnings), `git diff --check`, and a search of current release rules. No application, database, CI configuration or browser behavior changed. **UNVERIFIED (env):** required local database and browser suites remain unavailable as recorded in #92; do not close out without required verification. Next: record the owner's standing approval and finalize the review.
+- 2026-12-16: Recorded the owner's standing authorization in project state, limited to the agent's own task PRs after all gates pass. Direct production and settings changes still need separate approval. CI failure or unavailable verification remains a merge blocker.

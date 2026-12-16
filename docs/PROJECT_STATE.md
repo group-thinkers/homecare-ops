@@ -28,9 +28,9 @@ Tests: ~370 unit, 36 pgTAP assertions, 11 browser tests. All CI checks pass.
    unmerged Phase 6 code exists (KI-011); the product questions in KI-015.
 
 ## Standing approvals
-None for pushing or opening PRs: each needs explicit approval (AGENTS.md, Git and Release Safety). The owner may record one here, for
-example: "agents may push branches and open draft PRs; developers merge." Developers may authorize agents to claim issues (ADR-004);
-agents still need separate approval for publishing.
+The owner authorizes agents to push feature branches, open PRs and squash-merge their own authorized task PRs after every
+required check, review and applicable verification passes (ADR-005). Agents may claim authorized work (ADR-004). Direct
+production changes, settings changes, destructive actions and decisions needing owner input still require separate approval.
 
 ## Housekeeping
 - PR #11 (an empty Copilot attempt) was closed on 2026-10-13.
