@@ -1,6 +1,6 @@
 # <Issue title>
 
-- **Issue:** #<n> (claimed by a developer; the agent confirmed with `scripts/work.sh check <n>`)
+- **Issue:** #<n> (claimed for the developer; the agent confirmed with `scripts/work.sh check <n>`)
 - **Owner:** @<developer>
 - **Branch:** `<type>/<n>-<slug>`
 - **Status:** Planned | In progress | Completed (date)

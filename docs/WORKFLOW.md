@@ -1,21 +1,23 @@
 # How we build with agents
 
 A short overview for people. Agents read `AGENTS.md`; this page is the human version. Agents do the building; developers decide
-what gets built and who owns it. Everything an agent needs is in the repo, so a session can resume without chat history and several
+what gets built and may authorize agents to select and claim work. Everything an agent needs is in the repo, so a session can resume without chat history and several
 people can work at once.
 
 ## Who does what
 
 | Developers | Agents |
 |---|---|
-| Create and **claim** issues: `scripts/work.sh claim <n>` | Confirm the issue is theirs: `scripts/work.sh check <n>` |
-| Tell their agent which issue to work on | Plan, build, test, review and document it |
-| Approve any push, PR or settings change | **Never** claim, assign or release an issue |
+| Create and claim issues, or authorize an agent to do so | Claim authorized work for the authenticated developer and check ownership |
+| Name the issue or authorize selection of work | Plan, build, test, review and document it |
+| Approve any push, PR or settings change; release issues | Never take over another contributor's work or release issues |
 | Merge their own PRs once `CI ok` is green | **Never** push, open a PR or merge without approval; stop and ask after two failed attempts |
 
 ## One task, start to finish
 
-1. Developer claims the issue and names it to the agent.
+1. Developer names an issue or authorizes the agent to select one. The agent verifies `gh api user --jq .login` matches the
+   developer, inspects the board and overlap, claims unclaimed work using `scripts/work.sh claim <n>`, and checks ownership.
+   Avoid blocked issues and other contributors' work; claims are advisory, not atomic locks (ADR-004).
 2. `plan-change`: plan first, in `docs/plans/active/<issue#>-<slug>.md`, with acceptance criteria that are commands.
 3. `implement-change`: one vertical slice in a fixed order (migration, types, schemas, service, actions, pages, components, nav, tests). Database work follows `add-migration`.
 4. `verify-change`: an independent pass that tries to break it (wrong organization, wrong role). Results are labelled VERIFIED, UNVERIFIED (env) or ASSUMED.
@@ -31,7 +33,7 @@ people can work at once.
 | `docs/RULES.md` | The key rules, invariants and contributor rules (read when planning, building, reviewing) |
 | `docs/PROJECT_STATE.md` | What is built and what is blocked |
 | `docs/KNOWN_ISSUES.md` | Tracked gaps by severity (S1 to S3) |
-| `docs/decisions/` | ADRs: 001 CI/CD, 002 coordination |
+| `docs/decisions/` | ADRs, including coordination and review requirements |
 | `docs/plans/` | `TEMPLATE.md`, `active/` (one plan per issue), `completed/` |
 | `docs/implementation-plan.md`, `IMPLEMENTATION_CHEATSHEET.md`, `DATABASE.md` | The team's plan, per-layer patterns, schema reference |
 | `.agents/skills/` | The nine skills (also visible as `.claude/skills`) |
@@ -49,7 +51,7 @@ scripts/work.sh overlap                # other open PRs touching your files
 
 [Homecare Ops Project Board](https://github.com/orgs/group-thinkers/projects/1) is the sprint view over the issues (two-week iterations).
 Columns: Backlog, Ready, In progress, In review, Done. Issues stay the source of truth; the board is for planning and for seeing what is moving.
-Developers choose each sprint's issues and move cards. Agents do not edit the board, as with claiming. `Ready` means no hard dependencies and not
+Developers choose each sprint's issues and move cards. Agents do not edit the board. `Ready` means no hard dependencies and not
 `needs-owner`; blocked issues sit in Backlog until their dependencies merge.
 
 ## What keeps it safe

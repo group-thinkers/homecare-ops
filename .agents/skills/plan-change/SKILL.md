@@ -9,7 +9,7 @@ Do not modify production code while executing this skill.
 
 ## Process
 
-0. **Confirm the issue is yours.** Your developer names the issue. Run `scripts/work.sh check <n>`; if it says STOP (unclaimed, or held by someone else), stop and tell your developer. Never claim an issue yourself. Run `scripts/work.sh board` and `scripts/work.sh overlap` to see what is in flight and avoid colliding with it.
+0. **Confirm the issue is yours.** Your developer names the issue or authorizes you to select work. Verify `gh api user --jq .login` matches the requesting developer; run `scripts/work.sh board` and `scripts/work.sh overlap`, and avoid blocked or other contributors' work. If authorized and unclaimed, run `scripts/work.sh claim <n>`. Run `scripts/work.sh check <n>` before working; if it says STOP, stop and tell your developer.
 1. Restate the outcome and list non-goals (what later phases own).
 2. Read `docs/PROJECT_STATE.md`, `docs/RULES.md`, `ARCHITECTURE.md`, and **only the sections you need** with `scripts/doc.sh` (never the whole file):
    the phase from the plan (`scripts/doc.sh plan "^## Phase N"`, including its "Optimization integration" list), the cheatsheet layers you will touch,

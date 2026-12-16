@@ -77,10 +77,12 @@ in the plan. Secret scanning and push protection are on; a blocked push is a sig
 
 Several people and agents work at once. Agents cannot see each other's chats, so coordination lives in GitHub and in the repo.
 
-- **Developers claim; agents never do.** A developer runs `scripts/work.sh claim <issue>` (assigns it to them, labels it `in-progress`, records the
-  branch), then tells their agent to work on it. An agent runs `scripts/work.sh check <issue>` first and stops if the issue is unclaimed or held
-  by someone else. Agents do not claim, release, assign or relabel issues; `claim` and `release` refuse to run in a non-interactive shell.
-  A developer gives work back with `scripts/work.sh release <issue>`.
+- **Authorized agent claims (ADR-004).** A developer may claim an issue or authorize an agent to select and claim work.
+  Verify `gh api user --jq .login` is the requesting developer, then inspect the board and overlap; do not take blocked or
+  another contributor's work. `scripts/work.sh claim <issue>` assigns the authenticated user, labels it `in-progress` and
+  records the branch, including in non-interactive shells. Run `scripts/work.sh check <issue>` before work and stop if it
+  fails. Claims are advisory, not atomic locks; check again before starting. A developer gives work back with
+  `scripts/work.sh release <issue>`; agents do not release issues.
 - **One plan per task:** `docs/plans/active/<issue#>-<slug>.md` from `docs/plans/TEMPLATE.md`, with owner, branch, areas touched and the migration
   number you claimed. Progress notes go in its Progress log, never in shared files.
 - **Open a draft PR early** so others see what is in flight (pushing and opening PRs follow the approval rules in `AGENTS.md`).
