@@ -22,9 +22,10 @@ fixtures, logs, URLs or commits. The repository is public.
 
 ## Session Start (read only this, in order)
 
-1. Your developer names the issue to work on. **Agents never claim, release or assign issues**; developers do (`scripts/work.sh claim <n>`).
-   Run `scripts/work.sh check <n>`: if it says STOP (unclaimed, or held by someone else), stop and tell your developer. Then
-   `scripts/work.sh board` shows who is doing what (~150 tokens).
+1. Your developer names or authorizes you to select work. Verify `gh api user --jq .login` matches the requesting developer;
+   check `scripts/work.sh board` and do not take blocked or someone else's work. If authorized and unclaimed, claim the issue with
+   `scripts/work.sh claim <n>`. Run `scripts/work.sh check <n>` before working; if it says STOP, stop and tell your developer.
+   Agents do not release issues. `scripts/work.sh board` shows who is doing what (~150 tokens).
 2. `docs/PROJECT_STATE.md`: what is built and what is blocked.
 3. Your plan: `docs/plans/active/<issue#>-<slug>.md` (one per task; read only yours); continue from its first unchecked step.
 4. `git status`, `git log -5`, then `npm run quality`. It must be green first; if not, fixing it is the first task.

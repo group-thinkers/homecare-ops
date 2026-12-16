@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        A developer claims this issue (`scripts/work.sh claim <n>`) and then tells an agent to work on it. Agents never claim issues.
+        A developer or an authorized agent may claim this issue with `scripts/work.sh claim <n>`. Do not take someone else's work.
   - type: input
     id: phase
     attributes:

@@ -2,11 +2,10 @@
 # The work board: who is doing what, in a few hundred tokens. Needs `gh` (authenticated) and `jq`.
 #   scripts/work.sh board             open issues (assignee, labels) and open PRs (branch, areas touched)
 #   scripts/work.sh check <issue>     read-only: is this issue claimed by the current gh user? (agents run this before working an issue)
-#   scripts/work.sh claim <issue>     DEVELOPERS ONLY: assign the issue to you, label it in-progress, comment the branch name
+#   scripts/work.sh claim <issue>     assign to the authenticated user, label in-progress, comment the branch name
 #   scripts/work.sh release <issue>   DEVELOPERS ONLY: undo a claim
 #   scripts/work.sh overlap           other open PRs that touch files changed on your current branch
-# Agents never claim, release or assign: a developer claims an issue and then tells the agent to work on it. claim/release refuse to run
-# outside an interactive terminal (an agent's shell is not one). That is a guard against accidents, not a security boundary.
+# Agents may claim work with developer authorization; release remains developer-only.
 # WORK_DRY_RUN=1 prints write commands instead of running them.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -18,7 +17,7 @@ areas() { # file paths on stdin -> "dir1, dir2 (+N)" using the first two path se
 
 human_only() {
   if [ ! -t 0 ] && [ -z "${WORK_ALLOW_NON_TTY:-}" ]; then
-    echo "work.sh $1 is for developers: agents never claim or release issues. Ask your developer to run: scripts/work.sh $1 $2" >&2
+    echo "work.sh $1 is for developers: agents do not release issues. Ask your developer to run: scripts/work.sh $1 $2" >&2
     exit 3
   fi
 }
@@ -31,9 +30,10 @@ case "$cmd" in
     info=$(gh issue view "$n" --json state,assignees,title)
     [ "$(echo "$info" | jq -r .state)" = OPEN ] || { echo "STOP: issue #$n is not open" >&2; exit 1; }
     holders=$(echo "$info" | jq -r '[.assignees[].login] | join(",")')
-    if [ -z "$holders" ]; then echo "STOP: issue #$n is unclaimed. Ask your developer to claim it (scripts/work.sh claim $n), then continue." >&2; exit 1
-    elif echo ",$holders," | grep -q ",$me,"; then echo "OK: issue #$n is claimed by @$me"
-    else echo "STOP: issue #$n is claimed by @$holders, not @$me. Do not work on it; ask your developer." >&2; exit 1; fi
+    other=$(echo "$info" | jq -r --arg me "$me" '[.assignees[].login | select(. != $me)] | join(",")')
+    if [ -z "$holders" ]; then echo "STOP: issue #$n is unclaimed. Claim it with authorization, then check again." >&2; exit 1
+    elif [ -n "$other" ]; then echo "STOP: issue #$n is also claimed by @$other. Do not work on it; ask your developer." >&2; exit 1
+    else echo "OK: issue #$n is claimed by @$me"; fi
     ;;
   board)
     echo "== Issues (open)"
@@ -45,7 +45,6 @@ case "$cmd" in
     ;;
   claim)
     n=${1:?usage: work.sh claim <issue>}
-    human_only claim "$n"
     info=$(gh issue view "$n" --json state,assignees,title)
     [ "$(echo "$info" | jq -r .state)" = OPEN ] || { echo "issue #$n is not open" >&2; exit 1; }
     me=$(gh api user --jq .login)
