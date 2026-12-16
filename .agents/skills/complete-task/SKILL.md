@@ -22,4 +22,5 @@ Implemented / Acceptance criteria (PASS | UNVERIFIED | FAIL each, with evidence)
 Tests (command, result) / Migrations / Docs updated / Known issues / Next task
 ```
 
-7. Do not push or open a PR without approval. Do not start another issue yourself: report to your developer, who names the next one.
+7. Push, open a PR or merge only with explicit or standing approval and after the applicable release gates in ADR-005.
+   Continue to another issue only when the developer has authorized selecting work and ownership has been checked.

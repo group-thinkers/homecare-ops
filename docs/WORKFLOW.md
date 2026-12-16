@@ -10,8 +10,8 @@ people can work at once.
 |---|---|
 | Create and claim issues, or authorize an agent to do so | Claim authorized work for the authenticated developer and check ownership |
 | Name the issue or authorize selection of work | Plan, build, test, review and document it |
-| Approve any push, PR or settings change; release issues | Never take over another contributor's work or release issues |
-| Merge their own PRs once `CI ok` is green | **Never** push, open a PR or merge without approval; stop and ask after two failed attempts |
+| Authorize publication explicitly or through standing approval; approve settings changes; release issues | Never take over another contributor's work or release issues |
+| Merge their own PRs once `CI ok` is green | With authorization, publish and merge their own PRs after every required gate passes; stop and ask after two failed attempts |
 
 ## One task, start to finish
 
@@ -23,7 +23,9 @@ people can work at once.
 4. `verify-change`: an independent pass that tries to break it (wrong organization, wrong role). Results are labelled VERIFIED, UNVERIFIED (env) or ASSUMED.
 5. `review-change`: read-only review for tenant isolation, permissions, pay vs reimbursement rates, and PHI. Findings graded P0 to P3.
 6. `harden-change`, then `complete-task`: simplify, evidence every criterion, update docs, move the plan to `completed/`.
-7. `prepare-pr`: rebase, draft the PR, then wait. The developer approves the push, CI runs, the developer merges.
+7. `prepare-pr`: rebase and open the PR with explicit or standing approval. An authorized agent may squash-merge its own
+   task PR only after the current head passes every required check and review, all threads are resolved, and applicable
+   acceptance criteria and tests are verified (ADR-005). Stop if a gate is failing, unavailable or unverified.
 
 ## Where things live
 
@@ -56,7 +58,7 @@ Developers choose each sprint's issues and move cards. Agents do not edit the bo
 
 ## What keeps it safe
 
-- One required check, `CI ok`: lint, typecheck, unit tests, build, RLS and permission tests on a fresh local Supabase, browser tests, the migration-order check, and no unresolved review threads on the pull request (ADR-003). It applies to admins too; no approvals are required.
+- One required check, `CI ok`: lint, typecheck, unit tests, build, RLS and permission tests on a fresh local Supabase, browser tests, the migration-order check, and no unresolved review threads on the pull request (ADR-003). It applies to admins too; no GitHub review approvals are required.
 - `scripts/check-migrations.sh` fails duplicate or gapped migration numbers and any edit, delete or rename of a merged migration (production applies migrations on merge). A justified edit needs a line in `supabase/migration-edits.allow`.
 - CodeQL, secret scanning with push protection, Dependabot (patch updates merge themselves), a nightly audit, and Discord alerts when the nightly fails, the production migration push fails, or `main` goes red.
 - Synthetic data only; real PHI stays out until the HIPAA readiness work is done. This repository is public.
