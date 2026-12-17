@@ -76,7 +76,10 @@ Finish a whole slice before the next; finished plans move to `docs/plans/complet
 - **Migrations are append-only** (merging deploys them to production); every new table enables RLS; test with `supabase test db`.
 - **Money stays separate** (caregiver pay / reimbursement / approved service rate), never in lists, logs or events. No patient data in logs.
 - **Verification:** label results VERIFIED / UNVERIFIED (env) / ASSUMED. Never weaken a failing test. Stuck after two attempts: stop and ask.
-- **Git:** never force push, never push or merge to `main`, never discard user work. Committing on a branch is fine; **pushing, opening or merging a PR, and any repo/Vercel/Supabase setting change need explicit approval** (or a standing approval recorded in `PROJECT_STATE.md`).
+- **Git:** never force push, push directly to `main`, bypass protection, or discard user work. With explicit or standing
+  approval in `PROJECT_STATE.md`, agents may push feature branches, open PRs, and squash-merge their own authorized task
+  PRs after all required checks and reviews pass and acceptance criteria are verified (ADR-005). Stop if any gate is
+  failing, unavailable or unverified. Other contributors' PRs and repo/Vercel/Supabase setting changes need separate approval.
 - **Merging to `main` deploys** (Vercel ships the app; a workflow applies new migrations to production): treat every merge as a release.
 - **Secrets:** never expose, print or commit keys, passwords, tokens, `.env*` or seed files with passwords (`supabase/seed/` is git-ignored).
-- **Ask only for:** missing credentials, destructive or irreversible actions, compliance choices (for example PHI retention or the notification provider), product decisions the spec leaves open, installing software, anything that publishes. Otherwise choose the simplest production-quality option, record it, continue. If a tool is missing (Docker, Supabase CLI, browser) do not fake it: mark the criterion `UNVERIFIED (env)` in `docs/KNOWN_ISSUES.md` and continue.
+- **Ask only for:** missing credentials, destructive or irreversible actions, compliance choices (for example PHI retention or the notification provider), product decisions the spec leaves open, installing software, or publishing without explicit or standing approval. Otherwise choose the simplest production-quality option, record it, continue. If a tool is missing (Docker, Supabase CLI, browser) do not fake it: mark the criterion `UNVERIFIED (env)` in `docs/KNOWN_ISSUES.md` and continue.
