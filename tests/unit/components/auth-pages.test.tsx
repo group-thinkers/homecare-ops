@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import LoginPage from '@/app/(auth)/login/page'
 import AcceptInvitePage from '@/app/(auth)/accept-invite/page'
@@ -19,6 +19,32 @@ afterEach(() => {
 })
 
 describe('login page', () => {
+  it.each([
+    ['Remember me', 'Remember me'],
+    ['Forgot your password?', 'Password reset'],
+    ['Sign in with Google', 'Google sign-in'],
+    ['Sign in with Facebook', 'Facebook sign-in'],
+  ])('shows a coming-soon dialog for %s without submitting', async (control, title) => {
+    render(<LoginPage />)
+    const target = control === 'Remember me'
+      ? screen.getByRole('checkbox', { name: control })
+      : screen.getByRole('button', { name: control })
+    target.focus()
+    fireEvent.click(target)
+    const dialog = screen.getByRole('dialog', { name: title })
+    expect(dialog).toHaveTextContent('This feature is not implemented yet. It will be coming soon.')
+    expect(signIn).not.toHaveBeenCalled()
+    if (control === 'Remember me') expect(target).not.toBeChecked()
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(target).toHaveFocus())
+  })
+
+  it('uses the temporary sitemark without a theme switcher', () => {
+    render(<LoginPage />)
+    expect(screen.getByRole('img', { name: 'Sitemark' })).toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: 'Color mode' })).not.toBeInTheDocument()
+  })
+
   it('submits the credentials and displays the returned error', async () => {
     vi.mocked(signIn).mockResolvedValue({ error: 'Invalid email or password.' })
     render(<LoginPage />)
@@ -94,6 +120,8 @@ describe('accept invitation page', () => {
 
   it('rejects mismatched passwords without invoking the action', () => {
     render(<AcceptInvitePage />)
+    expect(screen.getByRole('img', { name: 'Sitemark' })).toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: 'Color mode' })).not.toBeInTheDocument()
     fillForm('different-password')
     fireEvent.click(screen.getByRole('button', { name: 'Complete setup' }))
 
