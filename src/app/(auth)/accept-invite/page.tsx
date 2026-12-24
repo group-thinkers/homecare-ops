@@ -1,6 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Alert from '@mui/material/Alert'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
+import AuthShell from '@/components/templates/sign-in/components/AuthShell'
 import { completeInviteSetup } from './actions'
 
 export default function AcceptInvitePage() {
@@ -56,36 +62,39 @@ export default function AcceptInvitePage() {
   if (!tokens) return null
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Accept Invitation</h1>
-      <p>Set up your account to get started.</p>
-
-      {error && <p role="alert" style={{ color: 'red' }}>{error}</p>}
-
-      <div>
-        <label htmlFor="firstName">First name</label>
-        <input id="firstName" name="firstName" type="text" required />
-      </div>
-
-      <div>
-        <label htmlFor="lastName">Last name</label>
-        <input id="lastName" name="lastName" type="text" required />
-      </div>
-
-      <div>
-        <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" minLength={8} required />
-      </div>
-
-      <div>
-        <label htmlFor="confirmPassword">Confirm password</label>
-        <input id="confirmPassword" name="confirmPassword" type="password" minLength={8} required />
-      </div>
-
-      <button type="submit" disabled={pending}>
-        {pending ? 'Setting up account…' : 'Complete setup'}
-      </button>
-    </form>
+    <AuthShell>
+      <Typography component="p" variant="subtitle2" color="primary">Daedalus</Typography>
+      <Typography component="h1" variant="h4">Accept Invitation</Typography>
+      <Typography color="text.secondary">Set up your account to get started.</Typography>
+      {error && <Alert severity="error">{error}</Alert>}
+      <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <TextField label="First name" id="firstName" name="firstName" autoComplete="given-name" required fullWidth />
+        <TextField label="Last name" id="lastName" name="lastName" autoComplete="family-name" required fullWidth />
+        <TextField
+          label="Password"
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          slotProps={{ htmlInput: { minLength: 8 } }}
+          required
+          fullWidth
+        />
+        <TextField
+          label="Confirm password"
+          id="confirmPassword"
+          name="confirmPassword"
+          type="password"
+          autoComplete="new-password"
+          slotProps={{ htmlInput: { minLength: 8 } }}
+          required
+          fullWidth
+        />
+        <Button type="submit" variant="contained" fullWidth disabled={pending}>
+          {pending ? 'Setting up account…' : 'Complete setup'}
+        </Button>
+      </Box>
+    </AuthShell>
   )
 }
 

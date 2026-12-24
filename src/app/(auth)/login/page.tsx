@@ -1,6 +1,12 @@
 'use client'
 
 import { useActionState, useEffect, useState } from 'react'
+import Alert from '@mui/material/Alert'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
+import AuthShell from '@/components/templates/sign-in/components/AuthShell'
 import { signIn, type LoginState } from './actions'
 
 const initialState: LoginState = { error: null }
@@ -28,35 +34,34 @@ export default function LoginPage() {
   }, [])
 
   return (
-    <form action={action}>
-      {notice && !state.error && !hashError && <p role="status">{notice}</p>}
-      {(state.error || hashError) && <p role="alert">{hashError ?? state.error}</p>}
-
-      <div>
-        <label htmlFor="email">Email</label>
-        <input
+    <AuthShell>
+      <Typography component="p" variant="subtitle2" color="primary">Daedalus</Typography>
+      <Typography component="h1" variant="h4">Sign in</Typography>
+      {notice && !state.error && !hashError && <Alert severity="info" role="status">{notice}</Alert>}
+      {(state.error || hashError) && <Alert severity="error">{hashError ?? state.error}</Alert>}
+      <Box component="form" action={action} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <TextField
+          label="Email"
           id="email"
           name="email"
           type="email"
           autoComplete="email"
           required
+          fullWidth
         />
-      </div>
-
-      <div>
-        <label htmlFor="password">Password</label>
-        <input
+        <TextField
+          label="Password"
           id="password"
           name="password"
           type="password"
           autoComplete="current-password"
           required
+          fullWidth
         />
-      </div>
-
-      <button type="submit" disabled={pending}>
-        {pending ? 'Signing in…' : 'Sign in'}
-      </button>
-    </form>
+        <Button type="submit" variant="contained" fullWidth disabled={pending}>
+          {pending ? 'Signing in…' : 'Sign in'}
+        </Button>
+      </Box>
+    </AuthShell>
   )
 }
