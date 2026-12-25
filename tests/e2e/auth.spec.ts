@@ -2,6 +2,29 @@ import { test, expect } from '@playwright/test'
 import { USERS, signIn, signInAndLand } from './helpers'
 
 test.describe('authentication', () => {
+  test('auth pages hydrate without errors in both system themes', async ({ browser, baseURL }) => {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      for (const [route, heading] of [
+        ['/login', 'Sign in'],
+        ['/accept-invite#type=invite&access_token=synthetic-access&refresh_token=synthetic-refresh', 'Accept Invitation'],
+      ] as const) {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const context = await browser.newContext({ baseURL, colorScheme })
+          const page = await context.newPage()
+          const errors: string[] = []
+          page.on('pageerror', (error) => errors.push(error.message))
+          try {
+            await page.goto(route, { waitUntil: 'networkidle' })
+            await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+            expect(errors).toEqual([])
+          } finally {
+            await context.close()
+          }
+        }
+      }
+    }
+  })
+
   test('field labels remain above inputs when focused and filled', async ({ page }) => {
     for (const [route, ids] of [
       ['/login', ['email', 'password']],
