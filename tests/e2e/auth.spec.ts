@@ -38,7 +38,7 @@ test.describe('authentication', () => {
   test('signed-out visitors are sent to the login page and remember where they were going', async ({ page }) => {
     await page.goto('/patients')
     await expect(page).toHaveURL(/\/login\?redirectTo=%2Fpatients/)
-    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible()
   })
 
   test('the root URL leads signed-out visitors to login', async ({ page }) => {
