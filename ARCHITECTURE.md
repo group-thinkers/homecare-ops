@@ -25,6 +25,8 @@ supabase/migrations     append-only SQL; applied to production on merge to main
 supabase/tests          pgTAP tests (RLS, tenant isolation, permissions)
 ```
 
+The authentication route group uses the MUI App Router cache provider for server-rendered styles.
+
 Request path for a write: component -> server action (`requireAuth` -> Zod parse -> `requirePermission`) -> service ->
 Supabase under the user's JWT, so RLS applies. Multi-table or rule-checked writes go through `security definer` RPCs that
 re-check permission inside the function (for example `create_patient_with_address`, `create_caregiver`). Server pages

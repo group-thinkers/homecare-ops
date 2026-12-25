@@ -3,7 +3,7 @@
 - **Issue:** #104 (claimed for the developer; `scripts/work.sh check 104` passed)
 - **Owner:** @apello
 - **Branch:** `feat/104-auth-template`
-- **Status:** In progress
+- **Status:** Completed
 - **Areas touched:** `src/app/(auth)`, `src/components/templates/sign-in`, `tests/unit/components`, `tests/e2e`
 - **Migration number claimed:** none
 - **Spec / plan refs:** implementation plan 1.3, MUI template integration pattern
@@ -42,21 +42,23 @@ The sign-in template shell, login and accept-invite pages, focused component and
 - `npm run quality`: lint, types, unit tests and build pass.
 - Focused component tests: both forms preserve submission, errors, pending state and invitation validation.
 - `npm run test:e2e`: existing auth flows pass with a local synthetic Supabase environment.
-- Browser inspection: both forms work at desktop and mobile widths; no credentials appear in URLs or logs.
+- Browser inspection: both forms work at desktop and mobile widths; passwords are not placed in URLs and code review
+  found no credential logging. The owner accepted the existing invitation-token URL fragment for this release; #110
+  tracks reducing that exposure.
 
 ## Verification Plan
 Run focused component tests, full quality, auth E2E and browser checks. Independently review authentication
 and UI changes. Mark unavailable environment-dependent checks explicitly rather than claiming success.
 
 ## Risks
-Credentials and invitation tokens are sensitive; do not log them or pass them in URLs. Preserve current
-server action and invitation session behavior.
+Credentials and invitation tokens are sensitive; do not log them. Preserve the existing invitation-token fragment,
+server action, and invitation session behavior pending #110.
 
 ## Ordered Steps
 - [x] 1. Confirm scope and baseline.
 - [x] 2. Integrate the reusable shell and preserve both auth forms.
-- [ ] 3. Add focused tests and independently verify behavior and UI.
-- [ ] 4. Record verification, review, and prepare the PR.
+- [x] 3. Add focused tests and independently verify behavior and UI.
+- [x] 4. Record verification, review, and prepare the PR.
 
 ## Progress log
 - 2026-12-24: Confirmed both pages with the owner, created a dedicated worktree, and verified `npm run quality` passes (483 tests; existing lint warnings).
@@ -69,3 +71,9 @@ server action and invitation session behavior.
 - 2026-12-24: Owner requested removal of the unused preview; renamed the reusable shell to `SignIn` and documented the MUI template source. The owner asked to retain the unconnected password-reset template for future implementation; login still shows the coming-soon dialog.
 - 2026-12-24: `npm run quality` passed with the password-reset template retained: 493 unit tests, lint, typecheck, and build. Changes remain local for owner review.
 - 2026-12-24: CI run 51690240797 failed 10 browser tests because the existing partial-name sign-in button locator also matched the new social sign-in buttons. Updated the two existing locators to match the primary button's accessible name exactly. `npm run quality` passed in the feature worktree (493 tests; 16 existing lint warnings); awaiting browser verification in CI.
+- 2026-12-24: CI run 51697675784 passed, including 13 browser tests, 112 database assertions, and the review-thread gate. Separate production-mode checks with fresh browser contexts reproduced React hydration error #418 on login in both color schemes; invitation setup did not reproduce it. Development mode did not reproduce it. Cause and impact remain unverified, so do not mark the task complete or merge until investigated. Stopped local browser processes after the owner reported Chromium was being blocked.
+- 2026-12-24: With the owner's installed Playwright Chromium, reproduced the login hydration error in production on both Turbopack and webpack; a clean main-branch webpack build did not reproduce it. A diagnostic that removed server-rendered Emotion styles from the response had 0 errors in 8 fresh loads, versus 5 errors in 8 unmodified loads. This suggests a style-insertion race, but does not yet prove the cause. The official MUI Next.js adapter is not installed; evaluate its App Router cache provider and add a production-browser regression test before merging.
+- 2026-12-24: Opened and claimed #108 at the owner's request to document and implement the SSR integration separately. Keep #105 unmerged until the hydration regression is resolved and its gates are verified.
+- 2026-12-24: Merged stacked PR #109 into the feature branch after CI passed (14 browser tests, 112 database assertions, and all required checks). Its verified source tree exactly matches the merged feature tree. A plan criterion says credentials must not appear in URLs, but the pre-existing invitation flow requires access and refresh tokens in the URL fragment. The fragment is not sent in HTTP requests; the literal criterion conflicts with preserving that flow and needs owner clarification before completion.
+- 2026-12-24: The owner approved retaining the existing fragment-based invitation flow for this release and requested #110 to investigate reducing token exposure. The original no-credentials-in-URLs criterion has this explicit exception.
+- 2026-12-24: Completed verification: `npm run quality` passed 493 unit tests, lint, typecheck, and build; CI run 51700899395 passed 14 browser tests and `supabase test db` (112 assertions). Browser checks covered both auth pages, responsive layouts, system theme, label spacing, and hydration. Independent reviews found no significant blocking issues. Local Supabase-backed tests remain UNVERIFIED (env), but passed in CI.
