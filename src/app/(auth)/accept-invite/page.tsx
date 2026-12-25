@@ -1,6 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Alert from '@mui/material/Alert'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import FormControl from '@mui/material/FormControl'
+import FormLabel from '@mui/material/FormLabel'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
+import SignIn from '@/components/templates/sign-in/SignIn'
+import { SitemarkIcon } from '@/components/templates/sign-in/components/CustomIcons'
 import { completeInviteSetup } from './actions'
 
 export default function AcceptInvitePage() {
@@ -56,36 +65,49 @@ export default function AcceptInvitePage() {
   if (!tokens) return null
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Accept Invitation</h1>
-      <p>Set up your account to get started.</p>
-
-      {error && <p role="alert" style={{ color: 'red' }}>{error}</p>}
-
-      <div>
-        <label htmlFor="firstName">First name</label>
-        <input id="firstName" name="firstName" type="text" required />
-      </div>
-
-      <div>
-        <label htmlFor="lastName">Last name</label>
-        <input id="lastName" name="lastName" type="text" required />
-      </div>
-
-      <div>
-        <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" minLength={8} required />
-      </div>
-
-      <div>
-        <label htmlFor="confirmPassword">Confirm password</label>
-        <input id="confirmPassword" name="confirmPassword" type="password" minLength={8} required />
-      </div>
-
-      <button type="submit" disabled={pending}>
-        {pending ? 'Setting up account…' : 'Complete setup'}
-      </button>
-    </form>
+    <SignIn>
+      <Box role="img" aria-label="Sitemark"><SitemarkIcon /></Box>
+      <Typography component="h1" variant="h4">Accept Invitation</Typography>
+      <Typography color="text.secondary">Set up your account to get started.</Typography>
+      {error && <Alert severity="error">{error}</Alert>}
+      <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <FormControl sx={{ gap: 0.75 }}>
+          <FormLabel htmlFor="firstName">First name</FormLabel>
+          <TextField id="firstName" name="firstName" autoComplete="given-name" required fullWidth />
+        </FormControl>
+        <FormControl sx={{ gap: 0.75 }}>
+          <FormLabel htmlFor="lastName">Last name</FormLabel>
+          <TextField id="lastName" name="lastName" autoComplete="family-name" required fullWidth />
+        </FormControl>
+        <FormControl sx={{ gap: 0.75 }}>
+          <FormLabel htmlFor="password">Password</FormLabel>
+          <TextField
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            slotProps={{ htmlInput: { minLength: 8 } }}
+            required
+            fullWidth
+          />
+        </FormControl>
+        <FormControl sx={{ gap: 0.75 }}>
+          <FormLabel htmlFor="confirmPassword">Confirm password</FormLabel>
+          <TextField
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            slotProps={{ htmlInput: { minLength: 8 } }}
+            required
+            fullWidth
+          />
+        </FormControl>
+        <Button type="submit" variant="contained" fullWidth disabled={pending}>
+          {pending ? 'Setting up account…' : 'Complete setup'}
+        </Button>
+      </Box>
+    </SignIn>
   )
 }
 

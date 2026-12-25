@@ -15,10 +15,11 @@ interface AppThemeProps {
    */
   disableCustomTheme?: boolean;
   themeComponents?: ThemeOptions['components'];
+  systemModeOnly?: boolean;
 }
 
 export default function AppTheme(props: AppThemeProps) {
-  const { children, disableCustomTheme, themeComponents } = props;
+  const { children, disableCustomTheme, themeComponents, systemModeOnly } = props;
   const theme = React.useMemo(() => {
     return disableCustomTheme
       ? {}
@@ -46,7 +47,7 @@ export default function AppTheme(props: AppThemeProps) {
     return <React.Fragment>{children}</React.Fragment>;
   }
   return (
-    <ThemeProvider theme={theme} disableTransitionOnChange>
+    <ThemeProvider theme={theme} disableTransitionOnChange storageManager={systemModeOnly ? null : undefined}>
       {children}
     </ThemeProvider>
   );
