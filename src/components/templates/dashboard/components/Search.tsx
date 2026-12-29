@@ -5,7 +5,10 @@ import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 
 export default function Search() {
   return (
-    <FormControl sx={{ width: { xs: '100%', md: '25ch' } }} variant="outlined">
+    <FormControl
+      sx={{ width: { xs: '100%', md: '25ch' }, '& .MuiInputBase-root': { mt: 0 } }}
+      variant="outlined"
+    >
       <OutlinedInput
         size="small"
         id="search"
@@ -18,6 +21,7 @@ export default function Search() {
         }
         inputProps={{
           'aria-label': 'search',
+          'aria-description': 'Template search input; global search is not connected yet.',
         }}
       />
     </FormControl>

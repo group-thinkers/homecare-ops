@@ -1,20 +1,21 @@
 'use client';
 
 import * as React from 'react';
-import PersonIcon from '@mui/icons-material/Person';
-import HomeIcon from '@mui/icons-material/Home';
-import LogoutIcon from '@mui/icons-material/Logout';
+import PersonIcon from '@mui/icons-material/PersonRounded';
+import HomeIcon from '@mui/icons-material/HomeRounded';
+import LogoutIcon from '@mui/icons-material/LogoutRounded';
 import CssBaseline from '@mui/material/CssBaseline';
-import AccessibleIcon from '@mui/icons-material/Accessible';
-import BadgeIcon from '@mui/icons-material/Badge';
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
-import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import AccessibleIcon from '@mui/icons-material/AccessibleRounded';
+import BadgeIcon from '@mui/icons-material/BadgeRounded';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalanceRounded';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServicesRounded';
+import Box from '@mui/material/Box';
 
-import DashboardLayout from '@/components/templates/crud-dashboard/components/DashboardLayout';
+import SideMenu from '@/components/templates/dashboard/components/SideMenu';
+import AppNavbar from '@/components/templates/dashboard/components/AppNavbar';
 import NotificationsProvider from '@/components/templates/crud-dashboard/hooks/useNotifications/NotificationsProvider';
 import DialogsProvider from '@/components/templates/crud-dashboard/hooks/useDialogs/DialogsProvider';
 import type { NavigationItem } from '@/components/templates/crud-dashboard/navigation';
-import type { OrgRole } from '@/types';
 
 import AppTheme from '@/components/templates/shared-theme/AppTheme';
 import {
@@ -23,6 +24,7 @@ import {
   sidebarCustomizations,
   formInputCustomizations,
 } from '@/components/templates/crud-dashboard/theme/customizations';
+import { chartsCustomizations, treeViewCustomizations } from '@/components/templates/dashboard/theme/customizations';
 
 const navigation: NavigationItem[] = [
   { kind: 'header', title: 'Navigation' },
@@ -80,6 +82,8 @@ const navigation: NavigationItem[] = [
 ];
 
 const themeComponents = {
+  ...chartsCustomizations,
+  ...treeViewCustomizations,
   ...dataGridCustomizations,
   ...datePickersCustomizations,
   ...sidebarCustomizations,
@@ -88,19 +92,23 @@ const themeComponents = {
 
 export default function DashboardFrame({
   children,
-  roles,
 }: {
   children: React.ReactNode;
-  roles: OrgRole[];
 }) {
   return (
     <AppTheme themeComponents={themeComponents}>
       <CssBaseline enableColorScheme />
       <NotificationsProvider>
         <DialogsProvider>
-          <DashboardLayout navigation={navigation} roles={roles}>
-            {children}
-          </DashboardLayout>
+          <Box sx={{ display: 'flex', minHeight: '100dvh' }}>
+            <SideMenu navigation={navigation} />
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+              <AppNavbar navigation={navigation} />
+              <Box component="main" sx={{ minWidth: 0, py: 2 }}>
+                {children}
+              </Box>
+            </Box>
+          </Box>
         </DialogsProvider>
       </NotificationsProvider>
     </AppTheme>

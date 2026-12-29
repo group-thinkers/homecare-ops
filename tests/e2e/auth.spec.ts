@@ -77,7 +77,7 @@ test.describe('authentication', () => {
 
   test('a valid sign-in reaches the dashboard', async ({ page }) => {
     await signInAndLand(page, USERS.adminA)
-    await expect(page.getByText('Dashboard')).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'breadcrumb' })).toContainText('Dashboard')
   })
 
   test('a signed-in user is bounced away from the login page', async ({ page }) => {

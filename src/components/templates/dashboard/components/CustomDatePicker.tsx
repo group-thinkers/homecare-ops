@@ -36,6 +36,7 @@ function ButtonField(props: ButtonFieldProps) {
       variant="outlined"
       ref={handleRef}
       size="small"
+      aria-label="Choose date"
       startIcon={<CalendarTodayRoundedIcon fontSize="small" />}
       sx={{ minWidth: 'fit-content' }}
       onClick={() => pickerContext.setOpen((prev) => !prev)}
