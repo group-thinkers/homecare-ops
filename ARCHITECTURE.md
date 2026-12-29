@@ -25,7 +25,12 @@ supabase/migrations     append-only SQL; applied to production on merge to main
 supabase/tests          pgTAP tests (RLS, tenant isolation, permissions)
 ```
 
-The authentication route group uses the MUI App Router cache provider for server-rendered styles.
+Both UI route groups use the MUI App Router cache provider for server-rendered styles. DashboardFrame composes the
+analytics template's responsive navigation with existing CRUD theme, dialogs, and notifications. The dashboard uses
+template breadcrumbs with desktop-only template controls rather than a global header or large page title. Sitemark is the temporary brand in authorized
+navigation and the existing sign-in/invitation templates. Public auth appearance remains system-only.
+The `/dashboard` content is static template analytics behind `dashboard.read`; operational role variants remain deferred
+(ADR-006). Global-header design is deferred by the owner (ADR-008/009). CRUD page headers/actions and permission gates remain unchanged.
 
 Request path for a write: component -> server action (`requireAuth` -> Zod parse -> `requirePermission`) -> service ->
 Supabase under the user's JWT, so RLS applies. Multi-table or rule-checked writes go through `security definer` RPCs that

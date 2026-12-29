@@ -1,14 +1,14 @@
 import DashboardFrame from './DashboardFrame';
 import SessionWatcher from '@/components/SessionWatcher';
-import { getActiveMembership } from '@/lib/auth/server';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
-  const membership = await getActiveMembership();
-
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SessionWatcher />
-      <DashboardFrame roles={membership?.roles ?? []}>{children}</DashboardFrame>
+      <AppRouterCacheProvider options={{ key: 'css' }}>
+        <DashboardFrame>{children}</DashboardFrame>
+      </AppRouterCacheProvider>
     </>
   );
 }

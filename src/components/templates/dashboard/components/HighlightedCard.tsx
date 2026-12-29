@@ -27,13 +27,15 @@ export default function HighlightedCard() {
           Uncover performance and visitor insights with our data wizardry.
         </Typography>
         <Button
+          disabled
+          aria-label="Get insights (coming soon)"
           variant="contained"
           size="small"
           color="primary"
           endIcon={<ChevronRightRoundedIcon />}
           fullWidth={isSmallScreen}
         >
-          Get insights
+          Get insights (coming soon)
         </Button>
       </CardContent>
     </Card>

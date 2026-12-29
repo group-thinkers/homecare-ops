@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# local worktrees and development-only UI preview helpers
+/.worktrees/
+/src/app/shell-preview/
+
 # production
 /build
 
