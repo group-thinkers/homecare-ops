@@ -109,3 +109,8 @@ Do not modify unrelated root work. Present changes/recommended fixes before any 
 - Independent security review: no vulnerabilities found in the changed routes. The reviewer confirmed the dashboard's
   authentication, active-membership and `dashboard.read` checks, and traced authorization pages to their shared permission
   checks. The review did not independently test underlying RLS or run authenticated E2E; CI remains required.
+- PR CI: database tests passed; browser tests failed because the dashboard alert assertion matched Next.js's hidden
+  route announcer. The assertion now excludes only that framework element while retaining the check for application alerts.
+- Correction verification: `npm run quality` VERIFIED in the feature worktree (502 tests, lint, typecheck, build);
+  a Chromium check VERIFIED that the locator excludes a shadow-root route announcer and detects an application alert.
+  The authenticated browser suite remains UNVERIFIED locally and must pass on the updated CI head.

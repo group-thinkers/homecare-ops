@@ -7,7 +7,7 @@ test('dashboard and existing workflows share the template shell', async ({ page 
   await signInAndLand(page, USERS.adminA)
   await expect(page.getByRole('navigation', { name: 'breadcrumb' })).toContainText('Dashboard')
   await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page.getByRole('alert').and(page.locator(':not(#__next-route-announcer__)'))).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Sitemark home' })).toBeVisible()
   await expect(page.getByRole('textbox', { name: 'search' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Choose date' })).toBeVisible()
